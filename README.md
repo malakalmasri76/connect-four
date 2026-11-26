@@ -1,75 +1,56 @@
-# React + TypeScript + Vite
+# Connect Four
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A browser-based Connect Four with a Minimax AI opponent, a 5-level campaign with move timers, and generated sound effects.
 
-Currently, two official plugins are available:
+**[▶ Play the live demo](YOUR_VERCEL_LINK)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Connect Four screenshot](docs/screenshot.png)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Three modes:** Two Players, vs Computer (Easy / Medium / Hard), and Campaign
+- **Campaign:** 5 levels from Rookie to Grandmaster. The AI gets smarter and the move timer gets shorter. New levels unlock as you win, and progress is saved
+- **Smart AI:** Minimax with alpha-beta pruning and a heuristic board evaluation
+- **Polish:** disc drop animation, highlighted winning four, confetti, and a result card with scores and win streak
+- **Sound:** effects generated with the Web Audio API (no audio files), with a mute toggle
+- **Persistence:** scores, streaks, and unlocked levels are stored in `localStorage`
 
-## Expanding the ESLint configuration
+## How the AI works
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+The computer looks several moves ahead, assuming you will always play your best reply. Alpha-beta pruning skips branches that can't change the result, and columns are searched from the center outward so good moves are found sooner. When the search depth runs out, the board is scored by counting open windows of four. Difficulty is simply the search depth (2, 4, or 6 moves ahead).
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+React · TypeScript · Vite · plain CSS
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Run locally
 
+```bash
+git clone https://github.com/YOUR_USERNAME/connect-four.git
+cd connect-four
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Then open http://localhost:5173.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project structure
 
 ```
+src/
+├── game.ts    # Board logic: drop, win detection, draw
+├── ai.ts      # Minimax + alpha-beta
+├── sound.ts   # Web Audio sound effects
+├── App.tsx    # UI, game modes, campaign, scoreboard
+└── App.css    # Styling and animations
+```
+
+## Possible next steps
+
+- Online multiplayer
+- Automated tests for the game logic
+- Custom themes
+
+## Author
+
+Malak Almasri · [GitHub](https://github.com/malakalmasri76)
