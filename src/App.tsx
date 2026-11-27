@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type CSSProperties,
+} from "react";
 import {
   createBoard,
   dropDisc,
@@ -18,7 +24,13 @@ type Mode = "pvp" | "pvc" | "campaign";
 type Difficulty = "easy" | "medium" | "hard";
 type Palette = "red" | "yellow" | "mixed";
 
-type Score = { p1: number; p2: number; draws: number; streak: number; best: number };
+type Score = {
+  p1: number;
+  p2: number;
+  draws: number;
+  streak: number;
+  best: number;
+};
 type Scores = Record<Mode, Score>;
 
 const NAMES: Record<Player, string> = { 1: "Red", 2: "Yellow" };
@@ -44,7 +56,10 @@ const SCORES_KEY = "connect-four-scores";
 
 function loadUnlocked(): number {
   try {
-    return Math.min(Number(localStorage.getItem(STORAGE_KEY)) || 0, LEVELS.length - 1);
+    return Math.min(
+      Number(localStorage.getItem(STORAGE_KEY)) || 0,
+      LEVELS.length - 1,
+    );
   } catch {
     return 0;
   }
@@ -58,10 +73,20 @@ function saveUnlocked(n: number) {
   }
 }
 
-const emptyScore = (): Score => ({ p1: 0, p2: 0, draws: 0, streak: 0, best: 0 });
+const emptyScore = (): Score => ({
+  p1: 0,
+  p2: 0,
+  draws: 0,
+  streak: 0,
+  best: 0,
+});
 
 function loadScores(): Scores {
-  const base: Scores = { pvp: emptyScore(), pvc: emptyScore(), campaign: emptyScore() };
+  const base: Scores = {
+    pvp: emptyScore(),
+    pvc: emptyScore(),
+    campaign: emptyScore(),
+  };
   try {
     const raw = localStorage.getItem(SCORES_KEY);
     if (!raw) return base;
@@ -110,7 +135,7 @@ function Confetti({ palette }: { palette: Palette }) {
         size: 6 + seeded(i, 4) * 8,
         color: PALETTES[palette][i % PALETTES[palette].length],
       })),
-    [palette]
+    [palette],
   );
 
   return (
@@ -188,7 +213,10 @@ export default function App() {
       if (line) {
         setWinner(player);
         setWinningCells(line);
-        setScores((prev) => ({ ...prev, [mode]: applyResult(prev[mode], player) }));
+        setScores((prev) => ({
+          ...prev,
+          [mode]: applyResult(prev[mode], player),
+        }));
 
         if (mode === "pvp" || player === 1) play.win(landDelay + 0.15);
         else play.lose(landDelay + 0.15);
@@ -202,7 +230,10 @@ export default function App() {
         }
       } else if (isDraw(next)) {
         setDraw(true);
-        setScores((prev) => ({ ...prev, [mode]: applyResult(prev[mode], "draw") }));
+        setScores((prev) => ({
+          ...prev,
+          [mode]: applyResult(prev[mode], "draw"),
+        }));
         play.draw(landDelay + 0.15);
       } else {
         const nextPlayer: Player = player === 1 ? 2 : 1;
@@ -210,7 +241,7 @@ export default function App() {
         setTimeLeft(nextPlayer === 1 ? timeLimit : null);
       }
     },
-    [board, player, gameOver, mode, levelIndex, unlocked, timeLimit]
+    [board, player, gameOver, mode, levelIndex, unlocked, timeLimit],
   );
 
   // Computer's turn
@@ -231,7 +262,7 @@ export default function App() {
       if (timeLeft <= 1) {
         // time's up: play a random column
         const open = Array.from({ length: COLS }, (_, c) => c).filter(
-          (c) => board[0][c] === 0
+          (c) => board[0][c] === 0,
         );
         makeMove(open[Math.floor(Math.random() * open.length)]);
       } else {
@@ -282,7 +313,8 @@ export default function App() {
   function statusText() {
     if (winner) {
       if (mode === "pvp") return `🏆 ${NAMES[winner]} wins!`;
-      if (winner === 1) return mode === "campaign" ? "🏆 Level cleared!" : "🏆 You win!";
+      if (winner === 1)
+        return mode === "campaign" ? "🏆 Level cleared!" : "🏆 You win!";
       return "🤖 Computer wins!";
     }
     if (draw) return "🤝 It's a draw!";
@@ -315,10 +347,16 @@ export default function App() {
 
       <div className="controls">
         <div className="segmented">
-          <button className={mode === "pvp" ? "active" : ""} onClick={() => changeMode("pvp")}>
+          <button
+            className={mode === "pvp" ? "active" : ""}
+            onClick={() => changeMode("pvp")}
+          >
             Two Players
           </button>
-          <button className={mode === "pvc" ? "active" : ""} onClick={() => changeMode("pvc")}>
+          <button
+            className={mode === "pvc" ? "active" : ""}
+            onClick={() => changeMode("pvc")}
+          >
             vs Computer
           </button>
           <button
@@ -376,7 +414,10 @@ export default function App() {
         <div className="timer-slot">
           {!gameOver && timeLeft !== null && (
             <div className={`timer ${timeLeft <= 3 ? "danger" : ""}`}>
-              <div className="timer-bar" style={{ width: `${(timeLeft / timeLimit) * 100}%` }} />
+              <div
+                className="timer-bar"
+                style={{ width: `${(timeLeft / timeLimit) * 100}%` }}
+              />
               <span>{timeLeft}s</span>
             </div>
           )}
@@ -387,9 +428,12 @@ export default function App() {
         <div className="preview-row">
           {Array.from({ length: COLS }, (_, c) => (
             <div key={c} className="preview-slot">
-              {hoverCol === c && !gameOver && !isAiTurn && board[0][c] === 0 && (
-                <div className={`cell p${player} ghost`} />
-              )}
+              {hoverCol === c &&
+                !gameOver &&
+                !isAiTurn &&
+                board[0][c] === 0 && (
+                  <div className={`cell p${player} ghost`} />
+                )}
             </div>
           ))}
         </div>
@@ -400,12 +444,16 @@ export default function App() {
               key={c}
               className="column"
               onClick={() => handleColumnClick(c)}
-              onMouseEnter={() => setHoverCol(c)}
-              onMouseLeave={() => setHoverCol(null)}
+              onPointerEnter={(e) =>
+                e.pointerType === "mouse" && setHoverCol(c)
+              }
+              onPointerLeave={() => setHoverCol(null)}
             >
               {Array.from({ length: ROWS }, (_, r) => {
                 const isLast = lastMove?.[0] === r && lastMove?.[1] === c;
-                const isWin = winningCells.some(([wr, wc]) => wr === r && wc === c);
+                const isWin = winningCells.some(
+                  ([wr, wc]) => wr === r && wc === c,
+                );
                 const className = [
                   "cell",
                   board[r][c] && `p${board[r][c]}`,
@@ -419,7 +467,11 @@ export default function App() {
                   <div
                     key={r}
                     className={className}
-                    style={isLast ? ({ "--rows-above": r + 1 } as CSSProperties) : undefined}
+                    style={
+                      isLast
+                        ? ({ "--rows-above": r + 1 } as CSSProperties)
+                        : undefined
+                    }
                   />
                 );
               })}
@@ -434,19 +486,30 @@ export default function App() {
             Scores
           </button>
         )}
-        {mode === "campaign" && winner === 1 && levelIndex < LEVELS.length - 1 && (
-          <button className="restart primary" onClick={() => selectLevel(levelIndex + 1)}>
-            Next Level →
-          </button>
-        )}
+        {mode === "campaign" &&
+          winner === 1 &&
+          levelIndex < LEVELS.length - 1 && (
+            <button
+              className="restart primary"
+              onClick={() => selectLevel(levelIndex + 1)}
+            >
+              Next Level →
+            </button>
+          )}
         <button className="restart" onClick={() => reset()}>
-          {mode === "campaign" && gameOver && winner !== 1 ? "Retry" : "New Game"}
+          {mode === "campaign" && gameOver && winner !== 1
+            ? "Retry"
+            : "New Game"}
         </button>
       </div>
 
-      {mode === "campaign" && winner === 1 && levelIndex === LEVELS.length - 1 && (
-        <p className="level-info">🎉 Campaign complete! You beat the Grandmaster.</p>
-      )}
+      {mode === "campaign" &&
+        winner === 1 &&
+        levelIndex === LEVELS.length - 1 && (
+          <p className="level-info">
+            🎉 Campaign complete! You beat the Grandmaster.
+          </p>
+        )}
 
       {gameOver && showResult && (
         <div className="overlay" onClick={() => setShowResult(false)}>
@@ -492,13 +555,20 @@ export default function App() {
             </div>
 
             <div className="actions">
-              {mode === "campaign" && winner === 1 && levelIndex < LEVELS.length - 1 && (
-                <button className="restart primary" onClick={() => selectLevel(levelIndex + 1)}>
-                  Next Level →
-                </button>
-              )}
+              {mode === "campaign" &&
+                winner === 1 &&
+                levelIndex < LEVELS.length - 1 && (
+                  <button
+                    className="restart primary"
+                    onClick={() => selectLevel(levelIndex + 1)}
+                  >
+                    Next Level →
+                  </button>
+                )}
               <button className="restart" onClick={() => reset()}>
-                {mode === "campaign" && winner !== 1 && !draw ? "Retry" : "Play Again"}
+                {mode === "campaign" && winner !== 1 && !draw
+                  ? "Retry"
+                  : "Play Again"}
               </button>
             </div>
           </div>

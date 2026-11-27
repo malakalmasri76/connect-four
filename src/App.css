@@ -569,3 +569,132 @@
     min-width: 62px;
   }
 }
+/* ---------- Layout fix (all screens) ---------- */
+.app {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  justify-content: center;
+}
+
+.icon-btn {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  width: 38px;
+  height: 38px;
+  font-size: 1rem;
+  z-index: 5;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .app {
+    --gap: 4px;
+    --cell: min(64px, calc((100vw - 90px) / 7));
+    gap: 12px;
+    padding: 12px 8px 20px;
+  }
+
+  .board {
+    padding: 8px;
+  }
+
+  .column {
+    padding: 2px;
+  }
+
+  .preview-row {
+    padding: 0 8px;
+  }
+
+  .preview-slot {
+    width: calc(var(--cell) + 4px);
+  }
+
+  /* صف المستويات بسطر واحد وبعرض الشاشة */
+  .levels {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .level {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 2px;
+  }
+
+  .level-name {
+    font-size: 0.6rem;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Touch screens: no hover effects ---------- */
+@media (hover: none) {
+  .preview-row {
+    display: none;
+  }
+
+  .column:hover {
+    background: transparent;
+  }
+}
+/* ---------- Result card: fit any screen ---------- */
+.overlay {
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-y: auto;
+}
+
+.result-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+.result-title {
+  padding: 0 24px; /* مسافة عن زر ✕ */
+  font-size: 1.4rem;
+}
+
+.result-card .scoreboard {
+  width: 100%;
+}
+
+.result-card .score-item {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 6px;
+}
+
+.result-card .score-label {
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.result-card .score-meta {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .result-card {
+    gap: 14px;
+    padding: 24px 14px 18px;
+  }
+
+  .result-title {
+    font-size: 1.25rem;
+  }
+
+  .result-card .score-value {
+    font-size: 1.5rem;
+  }
+}
