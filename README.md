@@ -2,9 +2,9 @@
 
 A browser-based Connect Four with a Minimax AI opponent, a 5-level campaign with move timers, and generated sound effects.
 
-**[▶ Play the live demo](YOUR_VERCEL_LINK)**
+**[▶ Play the live demo](https://connect-four-phi-flax.vercel.app/)**
 
-![Connect Four screenshot](docs/screenshot.png)
+![Connect Four screenshot](docs/game.gif)
 
 ## Features
 
