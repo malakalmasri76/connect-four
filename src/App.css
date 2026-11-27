@@ -542,3 +542,30 @@
   color: #facc15;
   animation: bump 0.5s ease-out 0.2s;
 }
+/* ---------- Mobile ---------- */
+.column {
+  touch-action: manipulation; /* بدون zoom بالضغط المزدوج */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.board,
+.board-wrap {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 520px) {
+  .app {
+    padding-top: 64px; /* مكان زر الصوت */
+  }
+  .title {
+    font-size: 1.9rem;
+  }
+  .segmented button {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+  .level {
+    min-width: 62px;
+  }
+}
