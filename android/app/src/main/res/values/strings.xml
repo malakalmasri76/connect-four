@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Connect Four</string>
+    <string name="title_activity_main">Connect Four</string>
+    <string name="package_name">com.malak.connectfour</string>
+    <string name="custom_url_scheme">com.malak.connectfour</string>
+</resources>
